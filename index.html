@@ -13,40 +13,23 @@
 
     <script>
       let celcius = 30;
-      let result;
-      const suhu = {
-        fahrenheit: (9 / 5) * celcius + 32,
-        kelvin: celcius + 273.15,
-        reamur: (4 / 5) * celcius,
-      };
 
-      switch (true) {
-        case celcius <= 0:
-          res = "fahrenheit " + suhu.fahrenheit;
-          break;
-        case celcius >= 0 && celcius <= 40:
-          res = "kelvin: " + suhu.kelvin;
-          break;
-        case celcius >= 40:
-          res = "reamur :" + suhu.reamur;
-          break;
-
-        default:
-          console.log("suhu tidak ditemukan");
-      }
+      const F = (9 / 5) * celcius + 32;
+      const R = (4 / 5) * celcius;
+      const K = celcius + 273.15;
 
       const C = (document.getElementsByClassName("celcius")[0].innerHTML =
         `suhu Celcius ${celcius}`);
 
       const suhuKelvin = (document.getElementById("suhu-kelvin").textContent =
-        res);
+        `suhu K = ${K}`);
 
       const suhuFahrenheit = (document.getElementsByTagName(
         "div",
-      )[2].textContent = res);
+      )[2].textContent = `suhu F = ${F}`);
 
       const suhuReamur = (document.querySelectorAll("div")[3].textContent =
-        res);
+        `suhu R =  ${R}`);
     </script>
   </body>
 </html>
