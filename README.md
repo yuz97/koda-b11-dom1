@@ -37,7 +37,7 @@ const suhuFahrenheit = (document.getElementsByTagName("div")[2].textContent =
 ```
 
 4. document.querySelectorAll() => mengambil semua properti contoh div yang banyak
-   maka semua element akan diambil dan bisa juga diikuti dengan index jika ingin spesifik pada element tertentu
+   maka semua element akan diambil,tapi utk ID diikuti (#),jika Class (.) dan bisa juga diikuti dengan index jika ingin spesifik pada element tertentu
 
 ```HTML
  <div class="celcius"></div>
