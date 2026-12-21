@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>konversi - suhu</title>
+  </head>
+  <body>
+    <div class="celcius"></div>
+    <div id="suhu-kelvin"></div>
+    <div>Fahrenheit</div>
+    <div class="reamur"></div>
+
+    <script>
+      let celcius = 30;
+      let result;
+      const suhu = {
+        fahrenheit: (9 / 5) * celcius + 32,
+        kelvin: celcius + 273.15,
+        reamur: (4 / 5) * celcius,
+      };
+
+      switch (true) {
+        case celcius <= 0:
+          res = "fahrenheit " + suhu.fahrenheit;
+          break;
+        case celcius >= 0 && celcius <= 40:
+          res = "kelvin: " + suhu.kelvin;
+          break;
+        case celcius >= 40:
+          res = "reamur :" + suhu.reamur;
+          break;
+
+        default:
+          console.log("suhu tidak ditemukan");
+      }
+
+      const C = (document.getElementsByClassName("celcius")[0].innerHTML =
+        `suhu Celcius ${celcius}`);
+
+      const suhuKelvin = (document.getElementById("suhu-kelvin").textContent =
+        res);
+
+      const suhuFahrenheit = (document.getElementsByTagName(
+        "div",
+      )[2].textContent = res);
+
+      const suhuReamur = (document.querySelectorAll("div")[3].textContent =
+        res);
+    </script>
+  </body>
+</html>
