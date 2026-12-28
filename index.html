@@ -4,11 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>konversi - suhu</title>
-    <style>
-      form#form button {
-        margin-top: 5px;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="display-suhu"></div>
@@ -16,7 +12,7 @@
       <div>
         <label for="suhu">Input Suhu</label>
         <div>
-          <input type="text" name="celcius" />
+          <input type="number" name="celcius" required />
         </div>
       </div>
       <button type="submit">send</button>
