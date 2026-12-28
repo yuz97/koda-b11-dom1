@@ -8,21 +8,18 @@ form.addEventListener("submit", (e) => {
   const R = (4 / 5) * celcius;
   const K = celcius + 273.15;
 
-  const kelvin = (document.getElementsByClassName(
-    "display-suhu",
-  )[0].textContent = `Kelvin = ${K} `);
+  const displaySuhu = document.getElementsByClassName("display-suhu")[0];
 
-  const fahrenheit = (document.getElementsByClassName(
-    "display-suhu",
-  )[0].textContent = `Fahrenheit = ${F}  `);
+  const kelvin = (displaySuhu.textContent = `Kelvin = ${K} `);
 
-  const reamur = (document.getElementsByClassName(
-    "display-suhu",
-  )[0].textContent = `Reamur =  ${R}  `);
+  const fahrenheit = (displaySuhu.textContent = `Fahrenheit = ${F}  `);
+
+  const reamur = (displaySuhu.textContent = `Reamur =  ${R}  `);
 
   const div = document.createElement("div");
 
   div.append(kelvin, fahrenheit, reamur);
+  displaySuhu.textContent = "";
 
   document.body.prepend(div);
 });
