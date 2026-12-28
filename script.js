@@ -22,9 +22,7 @@ form.addEventListener("submit", (e) => {
 
   const div = document.createElement("div");
 
-  div.append(kelvin);
-  div.append(fahrenheit);
-  div.append(reamur);
+  div.append(kelvin, fahrenheit, reamur);
 
   document.body.prepend(div);
 });
