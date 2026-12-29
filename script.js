@@ -8,9 +8,13 @@ form.on("submit", function (e) {
   const celcius = new FormData(e.target);
 
   const displaySuhu = $(".display-suhu");
+
   dataSuhu.push(
     Object.fromEntries(
-      Array.from(celcius.entries(), ([key, val]) => [key, Number(val)]),
+      Array.from(celcius.entries(), ([key, val]) => [
+        key,
+        val.trim() === "" ? NaN : Number(val),
+      ]),
     ),
   );
 
@@ -29,12 +33,10 @@ form.on("submit", function (e) {
       $(div[0]).append(`reamur = ${R} `);
 
       $(container[0]).append(div[0]);
-      $(displaySuhu).append(container[0]);
     } else {
       alert("your input isn't a number,please try again");
     }
   });
 
-  $(displaySuhu).text("");
-  $(container[0]).appendTo("body");
+  $(displaySuhu).append(container[0]);
 });
