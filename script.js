@@ -1,72 +1,40 @@
-// const form = document.getElementById("form");
-// form.addEventListener("submit", (e) => {
-//   e.preventDefault();
-
-//   const { value: celcius } = e.target.celcius;
-
-//   const F = (9 / 5) * celcius + 32;
-//   const R = (4 / 5) * celcius;
-//   const K = celcius + 273.15;
-
-//   const displaySuhu = document.getElementsByClassName("display-suhu")[0];
-
-//   const kelvin = (displaySuhu.textContent = `Kelvin = ${K} `);
-
-//   const fahrenheit = (displaySuhu.textContent = `Fahrenheit = ${F}  `);
-
-//   const reamur = (displaySuhu.textContent = `Reamur =  ${R}  `);
-
-//   const div = document.createElement("div");
-
-//   div.append(kelvin, fahrenheit, reamur);
-//   displaySuhu.textContent = "";
-
-//   document.body.prepend(div);
-// });
-
-const form = document.getElementById("form");
-const container = document.createElement("div");
-
+const form = $("#form");
+const container = $("<div></div>");
 const dataSuhu = [];
-form.addEventListener("submit", (e) => {
+
+form.on("submit", function (e) {
   e.preventDefault();
 
   const celcius = new FormData(e.target);
-  // for (const [key, val] of celcius) {
-  //   console.log(val);
-  // }
 
-  const displaySuhu = document.getElementsByClassName("display-suhu")[0];
-
+  const displaySuhu = $(".display-suhu");
   dataSuhu.push(
     Object.fromEntries(
       Array.from(celcius.entries(), ([key, val]) => [key, Number(val)]),
     ),
   );
 
-  container.innerHTML = "";
+  $(container[0]).text("");
 
-  dataSuhu.forEach((item) => {
+  dataSuhu.forEach(function (item) {
     const val = Object.values(item)[0];
-
     if (!Number.isNaN(val)) {
       const F = (9 / 5) * val + 32;
-      const R = (4 / 5) * val;
       const K = val + 273.15;
+      const R = (4 / 5) * val;
 
-      const kelvin = (displaySuhu.textContent = `Kelvin = ${K} `);
-      const fahrenheit = (displaySuhu.textContent = `Fahrenheit = ${F}  `);
-      const reamur = (displaySuhu.textContent = `Reamur =  ${R}  `);
+      const div = $("<div></div>");
+      $(div[0]).append(`kelvin = ${K} `);
+      $(div[0]).append(`fahrenheit = ${F} `);
+      $(div[0]).append(`reamur = ${R} `);
 
-      const div = document.createElement("div");
-      div.append(kelvin, fahrenheit, reamur);
-      container.append(div);
+      $(container[0]).append(div[0]);
+      $(displaySuhu).append(container[0]);
     } else {
       alert("your input isn't a number,please try again");
     }
   });
 
-  displaySuhu.textContent = "";
-
-  document.body.prepend(container);
+  $(displaySuhu).text("");
+  $(container[0]).appendTo("body");
 });
