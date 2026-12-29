@@ -1,13 +1,12 @@
 const form = $("#form");
 const container = $("<div></div>");
 const dataSuhu = [];
+const displaySuhu = $(".display-suhu");
 
 form.on("submit", function (e) {
   e.preventDefault();
 
   const celcius = new FormData(e.target);
-
-  const displaySuhu = $(".display-suhu");
 
   dataSuhu.push(
     Object.fromEntries(
@@ -40,3 +39,4 @@ form.on("submit", function (e) {
 
   $(displaySuhu).append(container[0]);
 });
+$("body").prepend(displaySuhu);
